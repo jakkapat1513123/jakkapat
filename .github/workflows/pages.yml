@@ -29,11 +29,11 @@ jobs:
           mkdir site
           cp profile.jpg site/
           for page in SAST profile README; do
-            { printf '%s\n' '---' 'layout: default' '---'; if [ "$page" = SAST ]; then printf '%s\n\n' '# [Jakkapat Srimek](https://github.com/jakkapat1513123/Static-source-code-analysis-SAST)'; fi; sed -e 's|^# Jakkapat Srimek$|# [Jakkapat Srimek](https://github.com/jakkapat1513123/Static-source-code-analysis-SAST)|' -e 's|](./SAST.md)|](./)|g' -e 's|](./profile.md)|](profile.html)|g' -e 's|](./README.md)|](contents.html)|g' "$page.md"; } > "site/$page.md"
+            { printf '%s\n' '---' 'layout: default' 'title: Report' '---'; sed -e "s|https://github.com/jakkapat1513123/Static-source-code-analysis-SAST|https://github.com/$GITHUB_REPOSITORY|g" -e "s|https://jakkapat1513123.github.io/Static-source-code-analysis-SAST/|./|g" -e 's|^# Jakkapat Srimek$|# [Jakkapat Srimek](https://github.com/'"$GITHUB_REPOSITORY"')|' -e 's|](./SAST.md)|](./)|g' -e 's|](./profile.md)|](profile.html)|g' -e 's|](./README.md)|](contents.html)|g' "$page.md"; } > "site/$page.md"
           done
           mv site/SAST.md site/index.md
           mv site/README.md site/contents.md
-          printf '%s\n' 'theme: jekyll-theme-primer' 'title: false' > site/_config.yml
+          printf '%s\n' 'theme: jekyll-theme-primer' 'title: Report' > site/_config.yml
 
       - name: Build pages from Markdown
         uses: actions/jekyll-build-pages@v1
@@ -44,7 +44,7 @@ jobs:
       - name: Verify author links on published pages
         run: |
           for page in index profile contents; do
-            grep -F 'href="https://github.com/jakkapat1513123/Static-source-code-analysis-SAST">Jakkapat Srimek</a>' "_site/$page.html"
+            grep -F 'href="https://github.com/'"$GITHUB_REPOSITORY"'">Jakkapat Srimek</a>' "_site/$page.html"
           done
 
       - name: Upload website
