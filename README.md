@@ -4,4 +4,4 @@
 
 - [ประวัติผู้จัดทำ](./profile.md)
 - [รายงาน Static Source Code Analysis (SAST)](./SAST.md)
-- [เปิดเว็บไซต์รายงาน](https://jakkapat1513123.github.io/Static-source-code-analysis-SAST/)
+- [เปิดเว็บไซต์รายงาน](https://jakkapat1513123.github.io/jakkapat/)
